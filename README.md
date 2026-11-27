@@ -26,6 +26,8 @@ The assembler gives these registers conventional roles for its pseudo ops:
 
 These roles are **not hardware-defined**. The CPU does not reserve or special-case these registers; they are an assembler pseudo-op convention only. Regular instructions can use them like any other register.
 
+The full pseudo-op reference is in [`docs/pseudo-ops.md`](docs/pseudo-ops.md).
+
 Two instruction formats:
 - **R-type**: `cond: 1 bit`, `opcode: 5 bit`, `target: 5 bit`, `a: 5 bit`, `b: 5 bit`, `func11: 11 bit`
 - **I-type**: `cond: 1 bit`, `opcode: 5 bit`, `target: 5 bit`, `a: 5 bit`, `immediate: 16 bit`

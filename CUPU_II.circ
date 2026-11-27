@@ -117,6 +117,7 @@
     </tool>
     <tool name="AND Gate">
       <a name="size" val="30"/>
+      <a name="width" val="5"/>
     </tool>
     <tool name="OR Gate">
       <a name="size" val="30"/>
@@ -134,7 +135,7 @@
   <circuit name="main">
     <a name="circuit" val="main"/>
     <a name="circuitnamedboxfixedsize" val="true"/>
-    <a name="simulationFrequency" val="1.0"/>
+    <a name="simulationFrequency" val="8.0"/>
     <comp loc="(370,210)" name="cpu"/>
     <comp loc="(370,310)" name="ram_module"/>
     <wire from="(320,210)" to="(320,350)"/>
@@ -222,6 +223,9 @@
     <comp lib="1" loc="(590,650)" name="OR Gate">
       <a name="size" val="30"/>
     </comp>
+    <comp lib="1" loc="(780,790)" name="OR Gate">
+      <a name="size" val="30"/>
+    </comp>
     <comp lib="2" loc="(220,400)" name="Multiplexer">
       <a name="facing" val="west"/>
       <a name="width" val="32"/>
@@ -248,6 +252,13 @@
     <comp lib="5" loc="(340,650)" name="S-R Flip-Flop">
       <a name="appearance" val="classic"/>
     </comp>
+    <comp lib="5" loc="(820,780)" name="S-R Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="5" loc="(830,720)" name="S-R Flip-Flop">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="6" loc="(770,730)" name="Button"/>
     <comp loc="(370,230)" name="decode"/>
     <comp loc="(450,700)" name="machine_cycle"/>
     <comp loc="(540,580)" name="pc"/>
@@ -401,7 +412,11 @@
     <wire from="(710,290)" to="(710,390)"/>
     <wire from="(710,290)" to="(720,290)"/>
     <wire from="(730,300)" to="(730,310)"/>
+    <wire from="(740,780)" to="(750,780)"/>
     <wire from="(750,280)" to="(850,280)"/>
+    <wire from="(750,780)" to="(780,780)"/>
+    <wire from="(750,800)" to="(780,800)"/>
+    <wire from="(770,730)" to="(790,730)"/>
     <wire from="(850,250)" to="(850,280)"/>
     <wire from="(850,250)" to="(870,250)"/>
     <wire from="(860,260)" to="(860,280)"/>
@@ -1626,6 +1641,10 @@ xx0 011 # fgte
       <a name="fanout" val="16"/>
       <a name="incoming" val="16"/>
     </comp>
+    <comp lib="0" loc="(210,520)" name="Constant">
+      <a name="value" val="0x7"/>
+      <a name="width" val="5"/>
+    </comp>
     <comp lib="0" loc="(240,580)" name="Splitter">
       <a name="appear" val="right"/>
       <a name="fanout" val="5"/>
@@ -1641,7 +1660,7 @@ xx0 011 # fgte
       <a name="type" val="zero"/>
     </comp>
     <comp lib="0" loc="(250,820)" name="Constant">
-      <a name="value" val="0xf"/>
+      <a name="value" val="0x10"/>
       <a name="width" val="5"/>
     </comp>
     <comp lib="0" loc="(320,360)" name="Bit Extender">
@@ -1796,6 +1815,10 @@ x1xxx 00100 # alu
 10001 10000 # jral
 </a>
     </comp>
+    <comp lib="1" loc="(250,530)" name="AND Gate">
+      <a name="size" val="30"/>
+      <a name="width" val="5"/>
+    </comp>
     <comp lib="1" loc="(280,520)" name="PLA">
       <a name="in_width" val="11"/>
       <a name="out_width" val="7"/>
@@ -1893,21 +1916,23 @@ x1xxx 00100 # alu
     <wire from="(160,540)" to="(170,540)"/>
     <wire from="(160,830)" to="(190,830)"/>
     <wire from="(170,540)" to="(170,580)"/>
-    <wire from="(170,540)" to="(260,540)"/>
+    <wire from="(170,540)" to="(220,540)"/>
     <wire from="(170,580)" to="(180,580)"/>
     <wire from="(190,750)" to="(190,790)"/>
     <wire from="(190,750)" to="(200,750)"/>
     <wire from="(190,790)" to="(190,830)"/>
     <wire from="(190,790)" to="(200,790)"/>
+    <wire from="(210,520)" to="(220,520)"/>
     <wire from="(230,580)" to="(240,580)"/>
     <wire from="(240,750)" to="(260,750)"/>
     <wire from="(240,790)" to="(250,790)"/>
+    <wire from="(250,530)" to="(260,530)"/>
     <wire from="(250,770)" to="(250,790)"/>
     <wire from="(250,770)" to="(260,770)"/>
     <wire from="(250,790)" to="(250,800)"/>
     <wire from="(250,800)" to="(260,800)"/>
     <wire from="(250,820)" to="(260,820)"/>
-    <wire from="(260,360)" to="(260,540)"/>
+    <wire from="(260,360)" to="(260,530)"/>
     <wire from="(260,360)" to="(280,360)"/>
     <wire from="(260,590)" to="(270,590)"/>
     <wire from="(260,600)" to="(330,600)"/>
