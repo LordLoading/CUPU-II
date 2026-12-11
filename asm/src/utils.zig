@@ -223,3 +223,9 @@ pub fn getDirectiveByName(name: []const u8) ?Directive {
 pub fn trimComment(str: []const u8) []const u8 {
     if (std.mem.findAny(u8, str, "#;")) |i| return str[0..i] else return str;
 }
+
+pub fn isNumeric(s: []const u8) bool {
+    if (s.len == 0) return false;          // decide: is "" numeric?
+    for (s) |c| if (!std.ascii.isDigit(c)) return false;
+    return true;
+}
