@@ -66,20 +66,20 @@ li $1, 0x12345678   # lui $1, 0x1234
 
 ## Stack
 
-`$sp` (`$31`) is used implicitly. Push stores at the current `$sp` and then subtracts the size; pop adds the size and then loads.
+`$sp` (`$31`) is used implicitly. Push subtracts the size from `$sp` and then stores at the new `$sp`; pop loads from `$sp` and then adds the size.
 
 | Pseudo op | Operands | Expands to                              | Description |
 |-----------|----------|-----------------------------------------|-------------|
-| `pshb`    | `data`   | `sb $sp, data`<br>`subi $sp, $sp, 1`    | Push a byte. |
-| `pshh`    | `data`   | `sh $sp, data`<br>`subi $sp, $sp, 2`    | Push a halfword. |
-| `pshw`    | `data`   | `sw $sp, data`<br>`subi $sp, $sp, 4`    | Push a word. |
-| `popb`    | `target` | `addi $sp, $sp, 1`<br>`lb target, $sp`  | Pop a byte. |
-| `poph`    | `target` | `addi $sp, $sp, 2`<br>`lh target, $sp`  | Pop a halfword. |
-| `popw`    | `target` | `addi $sp, $sp, 4`<br>`lw target, $sp`  | Pop a word. |
+| `pshb`    | `data`   | `subi $sp, $sp, 1`<br>`sb $sp, data`    | Push a byte. |
+| `pshh`    | `data`   | `subi $sp, $sp, 2`<br>`sh $sp, data`    | Push a halfword. |
+| `pshw`    | `data`   | `subi $sp, $sp, 4`<br>`sw $sp, data`    | Push a word. |
+| `popb`    | `target` | `lb target, $sp`<br>`addi $sp, $sp, 1`  | Pop a byte. |
+| `poph`    | `target` | `lh target, $sp`<br>`addi $sp, $sp, 2`  | Pop a halfword. |
+| `popw`    | `target` | `lw target, $sp`<br>`addi $sp, $sp, 4`  | Pop a word. |
 
 ```asm
-pshw $1      # sw $sp, $1 ; subi $sp, $sp, 4
-popw $1      # addi $sp, $sp, 4 ; lw $1, $sp
+pshw $1      # subi $sp, $sp, 4 ; sw $sp, $1
+popw $1      # lw $1, $sp ; addi $sp, $sp, 4
 ```
 
 ## Frame pointer
@@ -88,8 +88,8 @@ popw $1      # addi $sp, $sp, 4 ; lw $1, $sp
 
 | Pseudo op    | Operands | Expands to                              | Description |
 |--------------|----------|-----------------------------------------|-------------|
-| `pshfp`      |          | `sw $sp, $fp`<br>`subi $sp, $sp, 4`     | Push the current frame pointer. |
-| `popfp`      |          | `addi $sp, $sp, 4`<br>`lw $fp, $sp`     | Pop the saved frame pointer. |
+| `pshfp`      |          | `subi $sp, $sp, 4`<br>`sw $sp, $fp`     | Push the current frame pointer. |
+| `popfp`      |          | `lw $fp, $sp`<br>`addi $sp, $sp, 4`     | Pop the saved frame pointer. |
 | `setfp`      |          | `addi $fp, $sp, 0`                      | Set `fp = sp`. |
 | `restsp`     |          | `addi $sp, $fp, 0`                      | Restore `sp = fp`. |
 | `allocframe` | `size`   | `subi $sp, $sp, size`                   | Reserve `size` bytes for locals. |

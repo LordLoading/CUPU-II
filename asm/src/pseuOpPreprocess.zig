@@ -45,38 +45,38 @@ const pseuOpTable: []const PseuOp = &[_]PseuOp{
     , &.{}),
     //push
     PseuOp.init("pshb",
-        \\sb $31 %data
         \\subi $31 $31 1
+        \\sb $31 %data
     , &.{"data"}),
     PseuOp.init("pshh",
-        \\sh $31 %data
         \\subi $31 $31 2
+        \\sh $31 %data
     , &.{"data"}),
     PseuOp.init("pshw",
-        \\sw $31 %data
         \\subi $31 $31 4
+        \\sw $31 %data
     , &.{"data"}),
     //pop
     PseuOp.init("popb",
-        \\addi $31 $31 1
         \\lb %target $31
+        \\addi $31 $31 1
     , &.{"target"}),
     PseuOp.init("poph",
-        \\addi $31 $31 2
         \\lh %target $31
+        \\addi $31 $31 2
     , &.{"target"}),
     PseuOp.init("popw",
-        \\addi $31 $31 4
         \\lw %target $31
+        \\addi $31 $31 4
     , &.{"target"}),
     //frame pointer
     PseuOp.init("pshfp",
-        \\sw $31 $30
         \\subi $31 $31 4
+        \\sw $31 $30
     , &.{}),
     PseuOp.init("popfp",
-        \\addi $31 $31 4
         \\lw $30 $31
+        \\addi $31 $31 4
     , &.{}),
     PseuOp.init("setfp",
         \\addi $30 $31 0

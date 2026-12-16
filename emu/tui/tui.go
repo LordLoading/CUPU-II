@@ -24,6 +24,9 @@ type model struct {
 
 type frameMsg struct{}
 
+var highlightPurple = lipgloss.NewStyle().Background(lipgloss.Color("57")).Foreground(lipgloss.Color("229"))
+var highlightYellow = lipgloss.NewStyle().Background(lipgloss.Color("226")).Foreground(lipgloss.Color("16"))
+
 func NewModel(targetFreq uint32) model {
 	runCPU(targetFreq)
 	return model{
@@ -104,8 +107,9 @@ func (m model) View() string {
 			lipgloss.JoinHorizontal(lipgloss.Top,
 				box.Render(lipgloss.JoinHorizontal(lipgloss.Top,
 					regs1.View(), regs2.View())),
-				box.Render(buildRamTable()))),
+				box.Render(buildRamTable()),
+				box.Render(buildStackTable()))),
 		lipgloss.JoinVertical(lipgloss.Top,
 			"keyboard buffer:"+keyboard.View(),
-			box.Render("Term\n" + term.View())))
+			box.Render("Term\n"+term.View())))
 }
