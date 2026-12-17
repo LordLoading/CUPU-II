@@ -15,10 +15,10 @@ func buildStackTable() string {
 		b.WriteRune('\n')
 		fmt.Fprintf(&b, "0x%06x", i)
 		cell := fmt.Sprintf("%02x", hardware.Ram[i])
-		if i == int(cpu.ReadReg(31)) {
-			cell = highlightPurple.Render(cell)
-		} else if i == int(cpu.ReadReg(30)) {
+		if i == int(cpu.ReadReg(30)) {
 			cell = highlightYellow.Render(cell)
+		} else if i >= int(cpu.ReadReg(31)) {
+			cell = highlightPurple.Render(cell)
 		}
 		b.WriteString(" ")
 		b.WriteString(cell)

@@ -7,7 +7,6 @@ import (
 	"emulator/hardware/mmio/devices/term"
 	"time"
 
-	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 )
@@ -18,9 +17,7 @@ var clockSpeed uint32 = 0
 var prevPC uint32 = 0
 var halted bool = false
 
-type model struct {
-	regTable table.Model
-}
+type model struct{}
 
 type frameMsg struct{}
 
@@ -54,12 +51,6 @@ func runCPU(targetFreq uint32) {
 }
 
 func (m model) Init() tea.Cmd {
-	regs1.SetCursor(-1)
-	regs2.SetCursor(-1)
-	styles := table.DefaultStyles()
-	styles.Selected = lipgloss.NewStyle()
-	regs1.SetStyles(styles)
-	regs2.SetStyles(styles)
 	return tea.Tick(16*time.Millisecond, func(time.Time) tea.Msg { return frameMsg{} })
 }
 
@@ -82,9 +73,9 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	switch msg.(type) {
 	case frameMsg:
-		regs = buildRegRows()
-		regs1.SetRows(regs[0])
-		regs2.SetRows(regs[1])
+		now := time.Now()
+		noteTargetRegisters(now)
+		regViews = buildRegRows(now)
 
 		sinceLastMeasurement := time.Since(lastMeasurementTime)
 		if time.Duration(sinceLastMeasurement.Seconds()) > 1 {
@@ -106,7 +97,7 @@ func (m model) View() string {
 			getInfo(),
 			lipgloss.JoinHorizontal(lipgloss.Top,
 				box.Render(lipgloss.JoinHorizontal(lipgloss.Top,
-					regs1.View(), regs2.View())),
+					regViews[0], regViews[1])),
 				box.Render(buildRamTable()),
 				box.Render(buildStackTable()))),
 		lipgloss.JoinVertical(lipgloss.Top,

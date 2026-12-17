@@ -9,10 +9,10 @@ li $fp stackBottom
 
 # screen.drawRect
 # set up rect corner coords
-uori $1 $z 127 
-uori $2 $z 127 
-uori $3 $z 129 
-uori $4 $z 129 
+uori $1 $z 129
+uori $2 $z 124
+uori $3 $z 134
+uori $4 $z 128
 # set up color
 uori $5 $z 0x64
 uori $6 $z 0x95

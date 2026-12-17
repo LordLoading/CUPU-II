@@ -13,42 +13,48 @@ setfp
     # load ball coords
     ldaw $6 x
     ldaw $7 y
-    # clalc previous ball pixel pos
     ftoi $1 $6 
     ftoi $2 $7
-    # push color and float pos of the ball...
-    pshb $3
-    pshb $4
-    pshb $5
-    pshw $6
-    pshw $7
-    # ...and set background color
-    li $3 0
-    li $4 0
-    li $5 0
-    # replace old ball pixel with background
-    li $address screen.drawPixel
-    jal $ra $address 0
-    # get velocity
+    pshb $1
+    pshb $2
     ldaw $8 xVel
     ldaw $9 yVel
-    # restore ball position
-    popw $7
-    popw $6
-    # restore color
-    popb $5
-    popb $4
-    popb $3
-    # move ball
+    li $10 255.0
+    li $11 -1.0
+
     fadd $6 $6 $8
+    fgt $6 $z
+    !flt $6 $10
+    li $address xBounceEnd  
+    !jal $z $address 0
+        fmul $8 $8 $11
+        staw xVel $8
+        fadd $6 $6 $8
+    xBounceEnd:
+
     fadd $7 $7 $9
-    # store new pos
+    fgt $7 $z
+    !flt $7 $10
+    li $address yBounceEnd  
+    !jal $z $address 0
+        fmul $9 $9 $11
+        staw yVel $9
+        fadd $7 $7 $9
+    yBounceEnd:
+
+    ftoi $1 $6 
+    ftoi $2 $7
     staw x $6
     staw y $7
-    # convert to pixel coords
-    ftoi $1 $6
-    ftoi $2 $7
-    # draw pixel (at this point all the function params are loaded into the correct regs)
+    # clalc previous ball pixel pos
+    li $address screen.drawPixel
+    jal $ra $address 0
+    
+    popb $2
+    popb $1
+    mv $3 $z
+    mv $4 $z
+    mv $5 $z
     li $address screen.drawPixel
     jal $ra $address 0
 
@@ -68,7 +74,7 @@ y:
 .float 127.0
 
 xVel:
-.float 3.1
+.float 3.3
 
 yVel:
-.float 1.5
+.float 0.53
